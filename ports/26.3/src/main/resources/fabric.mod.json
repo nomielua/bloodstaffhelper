@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "bloodstaff",
+  "version": "${version}",
+  "name": "BloodStaffHelper",
+  "description": "Отдельные локальные инструменты стаффа: журнал, смены, проверки, чат и конструктор наказаний.",
+  "authors": [
+    "Bloodstone"
+  ],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "ru.bloodstaff.client.BloodStaffClient"
+    ]
+  },
+  "mixins": [
+    "bloodstaff.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "custom": {
+    "bloodstaff:distribution": "${distribution}"
+  }
+}

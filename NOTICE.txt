@@ -1,0 +1,8 @@
+BloodStaffHelper includes BloodHelper staff tools and UI rendering code adapted at the copyright owner's request.
+Copyright (c) 2026 nomielua. All rights reserved.
+BloodHelper's sidebar/card visual composition references Expensive 4.0 (dest4590, commit 3cf31b7). Only UI composition and rendering assets are used.
+SF Pro font provenance and embedded font licensing metadata are preserved under assets/bloodstaff/fonts/.
+The CJK fallback is the same Noto CJK font shipped by BloodHelper, losslessly repacked as gzip.
+BloodStaffHelper uses local data and does not open network connections.
+The unmodified Fabric API is bundled as a nested JAR under its own licenses and notices.
+Minecraft and Fabric Loader remain separate products under their respective licenses.

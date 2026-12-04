@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"bloodstaff_audit","version":"1.0.0","name":"BloodStaff audit fixture","environment":"client","entrypoints":{"client":["ru.bloodstaff.audit.BloodStaffAudit"]},"depends":{"bloodstaff":"*"}}

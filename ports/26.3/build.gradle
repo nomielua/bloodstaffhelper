@@ -1,0 +1,45 @@
+plugins { id 'net.fabricmc.fabric-loom' version '1.19.3' }
+group = 'ru.bloodstaff'
+def lunarClient=providers.gradleProperty('lunarClient').map { it.toBoolean() }.getOrElse(false)
+def linuxClient=providers.gradleProperty('linuxClient').map { it.toBoolean() }.getOrElse(false)
+if(lunarClient && linuxClient) throw new GradleException('Select one distribution')
+def variant=lunarClient ? 'lunarclient' : linuxClient ? 'linux' : 'fabric'
+version = '1.0.3+26.3' + (variant=='fabric' ? '' : '-'+variant)
+if(variant!='fabric') layout.buildDirectory=layout.projectDirectory.dir('build-'+variant)
+base { archivesName = 'BloodStaffHelper' }
+repositories { mavenCentral() }
+dependencies {
+    minecraft 'com.mojang:minecraft:26.3'
+    implementation 'net.fabricmc:fabric-loader:0.19.5'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.163.0+26.3'
+    include 'net.fabricmc.fabric-api:fabric-api:0.163.0+26.3'
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+java { withSourcesJar(); sourceCompatibility=JavaVersion.VERSION_25; targetCompatibility=JavaVersion.VERSION_25 }
+tasks.withType(JavaCompile).configureEach { options.release=25; options.encoding='UTF-8' }
+processResources { inputs.property 'version', project.version; inputs.property 'distribution',variant; filesMatching('fabric.mod.json') { expand version:project.version,distribution:variant } }
+test { useJUnitPlatform() }
+loom { runs { client { runDir 'run'; programArgs '--width','1280','--height','800' } } }
+
+jar { from('LICENSE'); from('NOTICE.txt') }
+
+// The audit fixture is never included in the public mod.
+sourceSets {
+    audit {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+tasks.register('auditJar', Jar) {
+    dependsOn auditClasses
+    archiveClassifier = 'audit-test-only'
+    from sourceSets.audit.output
+}
+tasks.register('writeAuditClasspath') {
+    dependsOn classes
+    doLast {
+        file('build/audit-classpath.json').text = groovy.json.JsonOutput.toJson(sourceSets.audit.runtimeClasspath.files.collect { it.absolutePath })
+    }
+}

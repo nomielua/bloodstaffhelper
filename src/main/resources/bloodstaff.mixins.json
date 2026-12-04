@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "ru.bloodstaff.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "StaffChatMixin",
+    "StaffChatScreenMixin",
+    "StaffCommandPreviewMixin",
+    "FontGlyphBatchMixin",
+    "FontAtlasLifecycleMixin",
+    "FlightSpeedMixin",
+    "FlightScrollMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
